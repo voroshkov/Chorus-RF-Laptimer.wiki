@@ -3,7 +3,7 @@ Welcome to the Chorus-RF-Laptimer wiki!
 # Device communication protocol
 Each Solo device Receives and Transmits data. Here's how the communication flow is organized from a Solo device standpoint.
 
-Basic concepts:
+## Basic concepts:
 
 1. Each Solo device connected into a Chorus has its ID (order number), which is assigned dynamically upon initialization of the Chorus device from a communicating application. Normally enumeration starts with 0.
 2. Each data chunk is a plain string terminated with "\n" character (ASCII=10) and having a predefined structure.
