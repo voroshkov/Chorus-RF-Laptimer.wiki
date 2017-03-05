@@ -7,11 +7,12 @@ Each Solo device Receives and Transmits data. Here's how the communication flow 
 
 1. Each Solo device connected into a Chorus has its ID (order number), which is assigned dynamically upon initialization of the Chorus device from a communicating application. Normally enumeration starts with 0.
 2. Each data chunk is a plain string terminated with "\n" character (ASCII=10) and having a predefined structure.
-
-There are 3 types of data chunks:
-*  Requests
-*  Responses
-*  Pass-through data
+3. There are 3 types of data chunks:
+ *  Requests
+ *  Responses
+ *  Pass-through data
+4. Almost each Request produces a Response
+5. Pass-through data is either a request to a different Solo device, or response which needs to pass this device to reach the Bluetooth dongle and be transmitted to App.
 
 ## Requests
 There are 3 types of requests:
@@ -22,4 +23,7 @@ There are 3 types of requests:
 
 ## Responses
 Response structure: `"S" + <device_ID> + <response_type> + <data> + "\n"`
-Each response type has its own predefined length. 
+Each response type has its own predefined length depending on size of data to be transmitted.
+
+## Correspondence of Requests to Responses:
+
