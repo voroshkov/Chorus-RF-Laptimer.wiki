@@ -18,8 +18,10 @@ Each Solo device Receives and Transmits data. Here's how the communication flow 
 There are 3 types of requests:
 
 1. Device enumeration: (3 characters) `"N" + <first_ID> + "\n"`. Example: `"N0\n"`
-2. Request: (4 characters) `"R" + <device_ID> + <command> + "\n"`. Example: `"R1T\n"`
+2. Command/Request: (4 characters) `"R" + <device_ID> + <command> + "\n"`. Example: `"R1T\n"`
 3. Calibration: (11 characters) `"C" + <device_ID> + <time_long_HEX_value> + "\n"`. Example: `"C00000010A\n"`
+
+In any "R" request: `<device_ID>` may be set to "*", which means the request is addressed to all devices, and each should provide a response. Example: "R*A\n"
 
 ## Responses
 Response structure: `"S" + <device_ID> + <response_type> + <data> + "\n"`
@@ -27,3 +29,7 @@ Each response type has its own predefined length depending on size of data to be
 
 ## Correspondence of Requests to Responses:
 
+Description | Request | Response | Description | Example
+--- |:---:|:---:| --- | ---
+Start Race | R | R | Race Status | `R*R` -> `S0R1/S1R1/...`
+End Race | r | R | Race Status | `R*r` -> `S0R0/S1R0/...`
