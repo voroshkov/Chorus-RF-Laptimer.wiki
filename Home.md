@@ -21,7 +21,7 @@ There are 3 types of requests:
 2. Command/Request: (4 characters) `"R" + <device_ID> + <command> + "\n"`. Example: `"R1T\n"`
 3. Calibration: (11 characters) `"C" + <device_ID> + <time_long_HEX_value> + "\n"`. Example: `"C00000010A\n"`
 
-In any "R" request: `<device_ID>` may be set to "*", which means the request is addressed to all devices (broadcast), and each should provide a response. Example: "R*A\n"
+In any "R" request: `<device_ID>` may be set to `"*"`, which means the request is addressed to all devices (broadcast), and each should provide a response. Example: `"R*A\n"`
 
 Note: for broadcast requests the order of responses from different devices is not defined. Example: `"S1R1\nS0R1\nS3R1\n"`
 
