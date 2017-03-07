@@ -23,7 +23,7 @@ There are 3 types of requests:
 
 In any "R" request: `<device_ID>` may be set to `"*"`, which means the request is addressed to all devices (broadcast), and each should provide a response. Example: `"R*A\n"`
 
-Note: for broadcast requests the order of responses from different devices is not defined. Example: `"S1R1\nS0R1\nS3R1\n"`
+Note: for broadcast requests the order of responses from different devices is not defined. Example: `"S1R1\nS0R1\nS2R1\n"`
 
 ## Responses
 Response structure: `"S" + <device_ID> + <response_type> + <data> + "\n"`
