@@ -39,4 +39,4 @@ End Race | `r` | `R` | Race Status (1 = On, 0 = Off) | `R*r\n` -> `S0R0\nS1R0\n.
 Increase Min Lap Time | `M` | `M` | Minimal Lap Time (1 byte, in seconds) | `R*M\n` -> `S0M0A\n...`
 Decrease Min Lap Time | `m` | `M` | Minimal Lap Time (1 byte, in seconds) | `R*m\n` -> `S0M0A\n...`
 Next Channel | `C` | `C` | Current Channel (1 byte) | `R*C\n` -> `S0C05\n...`
-Previous Channel | `C` | `C` | Current Channel (1 byte) | `R*c\n` -> `S0C04\n...`
+Previous Channel | `c` | `C` | Current Channel (1 byte) | `R*c\n` -> `S0C04\n...`
