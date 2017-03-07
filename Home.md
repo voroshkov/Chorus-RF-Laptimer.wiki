@@ -12,7 +12,7 @@ Each Solo device Receives and Transmits data. Here's how the communication flow 
  *  Responses
  *  Pass-through data
 4. Almost each Request produces a Response
-5. Pass-through data is either a request to a different Solo device, or response which needs to pass this device to reach the Bluetooth dongle and be transmitted to App.
+5. Pass-through data is either a request to a different Solo device, or response which needs to pass through current device to reach the Bluetooth dongle and be transmitted to App.
 
 ## Requests
 There are 3 types of requests:
@@ -33,5 +33,6 @@ Each response type has its own predefined length depending on size of data to be
 
 Description | Request | Response | Description | Example
 --- |:---:|:---:| --- | ---
-Start Race | R | R | Race Status | `R*R` -> `S0R1/S1R1/...`
-End Race | r | R | Race Status | `R*r` -> `S0R0/S1R0/...`
+Enumerate Devices | `N` | `N` | Number of Devices | `N0\n` -> `N3\n` (3 devices found)
+Start Race | `R` | `R` | Race Status (1 = On, 0 = Off) | `R*R` -> `S0R1\nS1R1\n...`
+End Race | `r` | `R` | Race Status (1 = On, 0 = Off) | `R*r` -> `S0R0\nS1R0\n...`
