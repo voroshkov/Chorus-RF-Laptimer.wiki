@@ -31,12 +31,21 @@ Each response type has its own predefined length depending on size of data to be
 
 ## Correspondence of Requests to Responses:
 
-Description | Request | Response | Description | Example
+Description | Request | Response | Description | Example (request -> response)
 --- |:---:|:---:| --- | ---
 Enumerate Devices | `N` | `N` | Number of Devices | `N0\n` -> `N3\n` (3 devices found)
-Start Race | `R` | `R` | Race Status (1 = On, 0 = Off) | `R*R\n` -> `S0R1\nS1R1\n...`
-End Race | `r` | `R` | Race Status (1 = On, 0 = Off) | `R*r\n` -> `S0R0\nS1R0\n...`
-Increase Min Lap Time | `M` | `M` | Minimal Lap Time (1 byte, in seconds) | `R*M\n` -> `S0M0A\n...`
-Decrease Min Lap Time | `m` | `M` | Minimal Lap Time (1 byte, in seconds) | `R*m\n` -> `S0M0A\n...`
-Next Channel | `C` | `C` | Current Channel (1 byte) | `R*C\n` -> `S0C05\n...`
-Previous Channel | `c` | `C` | Current Channel (1 byte) | `R*c\n` -> `S0C04\n...`
+Start Race | `R` | `R` | Race Status (half-byte; 1 = On, 0 = Off) | `R*R\n` -> `S0R1\nS1R1\n...`
+End Race | `r` | `R` | Race Status (half-byte; 1 = On, 0 = Off) | `R*r\n` -> `S0R0\nS1R0\n...`
+Increase Min Lap Time | `M` | `M` | Minimal Lap Time (1 byte, in seconds) | `R0M\n` -> `S0M0A\n`
+Decrease Min Lap Time | `m` | `M` | Minimal Lap Time (1 byte, in seconds) | `R1m\n` -> `S1M0A\n`
+Next RF Band | `B` | `B` | Current Band (half-byte; 0 - 5) | `R0B\n` -> `S0B5\n`
+Previous RF Band | `b` | `B` | Current Band (half-byte; 0 - 5) | `R0b\n` -> `S0B4\n`
+Next Channel | `C` | `C` | Current Channel (half-byte; 0 - 7) | `R0C\n` -> `S0C5\n`
+Previous Channel | `c` | `C` | Current Channel (half-byte; 0 - 7) | `R0c\n` -> `S0C4\n`
+Increase Threshold | `T` | `T` | Current Threshold (2 bytes) | `R0T\n` -> `S0C010A\n`
+Decrease Threshold | `t` | `T` | Current Threshold (2 bytes) | `R0T\n` -> `S0C0109\n`
+Set/Clear Threshold | `S` | `T` | Current Threshold (2 bytes) | `R0T\n` -> `S0C0000\n`
+Enable/Disable Sounds | `D` | `D` | Sound State (half-byte; 1 = On, 0 = Off) | `R1D\n` -> `S1D0\n`
+Start Calibration | `I` |  | No Response | `R*I\n` -> 
+End Calibration | `i`| `I` | Calibration Time (4 bytes) | `R*i\n` -> `S1I00002710\nS0I00002715\n...`
+
