@@ -33,7 +33,11 @@ Each response type has its own predefined length depending on size of data to be
 
 Description | Request | Response | Description | Example (request -> response)
 --- |:---:|:---:| --- | ---
+**Enummeration** | ----- | ----- | ----- | -----
 Enumerate Devices | `N` | `N` | Number of Devices | `N0\n` -> `N3\n` (3 devices found)
+**Calibration** | ----- | ----- | ----- | -----
+Set Calibration Value | `C`| `i` | Calibration State (half-byte, 1 = Calibrated, 0 = Not Calibrated) | `C100000006\n` -> `S1i1\n`
+**Commands** | ----- | ----- | ----- | -----
 Start Race | `R` | `R` | Race Status (half-byte; 1 = On, 0 = Off) | `R*R\n` -> `S0R1\nS1R1\n...`
 End Race | `r` | `R` | Race Status (half-byte; 1 = On, 0 = Off) | `R*r\n` -> `S0R0\nS1R0\n...`
 Increase Min Lap Time | `M` | `M` | Minimal Lap Time (1 byte, in seconds) | `R0M\n` -> `S0M0A\n`
@@ -48,4 +52,9 @@ Set/Clear Threshold | `S` | `T` | Current Threshold (2 bytes) | `R0T\n` -> `S0C0
 Enable/Disable Sounds | `D` | `D` | Sound State (half-byte; 1 = On, 0 = Off) | `R1D\n` -> `S1D0\n`
 Start Calibration | `I` |  | No Response | `R*I\n` -> 
 End Calibration | `i`| `I` | Calibration Time (4 bytes) | `R*i\n` -> `S1I00002710\nS0I00002715\n...`
-
+RSSI Monitor On | `V` | `V` | RSSI Monitor State (half-byte; 1 = On, 0 = Off) | `R0V\n` -> `S0V1\n`
+RSSI Monitor Off | `v` | `V` | RSSI Monitor State (half-byte; 1 = On, 0 = Off) | `R0v\n` -> `S0V0\n`
+Skip/Enable First Lap | `F` | `F` | First Lap State (half-byte; 1 = Skip, 0 = Count) | `R*F\n` -> `S0F1\nS1F0\n...`
+   |   | `S` | Current RSSI Value; sent each 100ms when RSSI Monitor is On (2 bytes) | -> `S0S0111\n`
+   |   | `L` | Lap Time; last Lap Time is automatically sent in race mode when drone passes the gate; All Lap Times sent as a response to Bulk Device State (see below); Format: (1 byte: lap number + 4 bytes: lap time) | -> L010000025C\n
+Bulk Device State | `A` | `CRMTSLDBVF` | All states corresponding to specified letters (see above) | `R0A\n` -> `S0C2\nS0R1\nS0M10\n...` 
