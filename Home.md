@@ -33,7 +33,7 @@ Each response type has its own predefined length depending on size of data to be
 
 Description | Request | Response | Description | Example (request -> response)
 --- |:---:|:---:| --- | ---
-**Enummeration** | ----- | ----- | ----- | -----
+**Enumeration** | ----- | ----- | ----- | -----
 Enumerate Devices | `N` | `N` | Number of Devices | `N0\n` -> `N3\n` (3 devices found)
 **Calibration** | ----- | ----- | ----- | -----
 Set Calibration Value | `C`| `i` | Calibration State (half-byte, 1 = Calibrated, 0 = Not Calibrated) | `C100000006\n` -> `S1i1\n`
