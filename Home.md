@@ -55,6 +55,6 @@ End Calibration | `i`| `I` | Calibration Time (4 bytes) | `R*i\n` -> `S1I0000271
 RSSI Monitor On | `V` | `V` | RSSI Monitor State (half-byte; 1 = On, 0 = Off) | `R0V\n` -> `S0V1\n`
 RSSI Monitor Off | `v` | `V` | RSSI Monitor State (half-byte; 1 = On, 0 = Off) | `R0v\n` -> `S0V0\n`
 Skip/Enable First Lap | `F` | `F` | First Lap State (half-byte; 1 = Skip, 0 = Count) | `R*F\n` -> `S0F1\nS1F0\n...`
-   |   | `S` | Current RSSI Value; sent each 100ms when RSSI Monitor is On (2 bytes) | -> `S0S0111\n`
-   |   | `L` | Lap Time; last Lap Time is automatically sent in race mode when drone passes the gate; All Lap Times sent as a response to Bulk Device State (see below); Format: (1 byte: lap number + 4 bytes: lap time) | -> L010000025C\n
-Bulk Device State | `A` | `CRMTSLDBVF` + 'X' | All states corresponding to specified letters (see above) plus 'X' meaning the end of state transmission for each device | `R0A\n` -> `S0C2\nS0R1\nS0M10\n...S0X1\n` 
+--- | --- | `S` | Current RSSI Value; sent each 100ms when RSSI Monitor is On (2 bytes) | -> `S0S0111\n`
+--- | --- | `L` | Lap Time; last Lap Time is automatically sent in race mode when drone passes the gate; All Lap Times sent as a response to Bulk Device State (see below); Format: (1 byte: lap number + 4 bytes: lap time) | -> L010000025C\n
+Bulk Device State | `A` | `CRMTSLDBVF` + `X` | All states corresponding to specified letters (see above) plus 'X' meaning the end of state transmission for each device | `R0A\n` -> `S0C2\nS0R1\nS0M10\n...S0X1\n` 
