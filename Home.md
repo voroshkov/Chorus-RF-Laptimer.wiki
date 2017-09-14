@@ -31,30 +31,38 @@ Each response type has its own predefined length depending on size of data to be
 
 ## Correspondence of Requests to Responses:
 
-Description | Request | Response | Description | Example (request -> response)
---- |:---:|:---:| --- | ---
-**Enumeration** | ----- | ----- | ----- | -----
-Enumerate Devices | `N` | `N` | Number of Devices | `N0\n` -> `N3\n` (3 devices found)
-**Calibration** | ----- | ----- | ----- | -----
-Set Calibration Value | `C`| `i` | Calibration State (half-byte, 1 = Calibrated, 0 = Not Calibrated) | `C100000006\n` -> `S1i1\n`
-**Commands** | ----- | ----- | ----- | -----
-Start Race | `R` | `R` | Race Status (half-byte; 1 = On, 0 = Off) | `R*R\n` -> `S0R1\nS1R1\n...`
-End Race | `r` | `R` | Race Status (half-byte; 1 = On, 0 = Off) | `R*r\n` -> `S0R0\nS1R0\n...`
-Increase Min Lap Time | `M` | `M` | Minimal Lap Time (1 byte, in seconds) | `R0M\n` -> `S0M0A\n`
-Decrease Min Lap Time | `m` | `M` | Minimal Lap Time (1 byte, in seconds) | `R1m\n` -> `S1M0A\n`
-Next RF Band | `B` | `B` | Current Band (half-byte; 0 - 5) | `R0B\n` -> `S0B5\n`
-Previous RF Band | `b` | `B` | Current Band (half-byte; 0 - 5) | `R0b\n` -> `S0B4\n`
-Next Channel | `C` | `C` | Current Channel (half-byte; 0 - 7) | `R0C\n` -> `S0C5\n`
-Previous Channel | `c` | `C` | Current Channel (half-byte; 0 - 7) | `R0c\n` -> `S0C4\n`
-Increase Threshold | `T` | `T` | Current Threshold (2 bytes) | `R0T\n` -> `S0T010A\n`
-Decrease Threshold | `t` | `T` | Current Threshold (2 bytes) | `R0t\n` -> `S0T0109\n`
-Set/Clear Threshold | `S` | `T` | Current Threshold (2 bytes) | `R0S\n` -> `S0T0000\n`
-Enable/Disable Sounds | `D` | `D` | Sound State (half-byte; 1 = On, 0 = Off) | `R1D\n` -> `S1D0\n`
-Start Calibration | `I` |  | No Response | `R*I\n` -> 
-End Calibration | `i`| `I` | Calibration Time (4 bytes) | `R*i\n` -> `S1I00002710\nS0I00002715\n...`
-RSSI Monitor On | `V` | `V` | RSSI Monitor State (half-byte; 1 = On, 0 = Off) | `R0V\n` -> `S0V1\n`
-RSSI Monitor Off | `v` | `V` | RSSI Monitor State (half-byte; 1 = On, 0 = Off) | `R0v\n` -> `S0V0\n`
-Skip/Enable First Lap | `F` | `F` | First Lap State (half-byte; 1 = Skip, 0 = Count) | `R*F\n` -> `S0F1\nS1F0\n...`
---- | --- | `S` | Current RSSI Value; sent each 100ms when RSSI Monitor is On (2 bytes) | -> `S0S0111\n`
---- | --- | `L` | Lap Time; last Lap Time is automatically sent in race mode when drone passes the gate; All Lap Times sent as a response to Bulk Device State (see below); Format: (1 byte: lap number + 4 bytes: lap time) | -> S1L010000025C\n
-Bulk Device State | `A` | `CRMTSLDBVF` + `X` | All states corresponding to specified letters (see above) plus 'X' meaning the end of state transmission for each device | `R0A\n` -> `S0C2\nS0R1\nS0M10\n...S0X1\n` 
+<table class="tableizer-table">
+<thead><tr class="tableizer-firstrow"><th>Description</th><th>From API version</th><th>Request</th><th>Response</th><th>Description</th><th>Example (request -> response)</th></tr></thead><tbody>
+ <tr><td>Enumeration</td><td>-----</td><td>-----</td><td>-----</td><td>-----</td><td>-----</td></tr>
+ <tr><td>Enumerate Devices</td><td>1</td><td>N</td><td>N</td><td>Number of Devices</td><td>N0\n -> N3\n (3 devices found)</td></tr>
+ <tr><td>Calibration</td><td>-----</td><td>-----</td><td>-----</td><td>-----</td><td>-----</td></tr>
+ <tr><td>Set Calibration Value</td><td>1</td><td>C</td><td>i</td><td>Calibration State (half-byte, 1 = Calibrated, 0 = Not Calibrated)</td><td>C100000006\n -> S1i1\n</td></tr>
+ <tr><td>Commands</td><td>-----</td><td>-----</td><td>-----</td><td>-----</td><td>-----</td></tr>
+ <tr><td>Start Race</td><td>1</td><td>R</td><td>R</td><td>Race Status (half-byte; 1 = On, 0 = Off)</td><td>R*R\n -> S0R1\nS1R1\n...</td></tr>
+ <tr><td>End Race</td><td>1</td><td>r</td><td>R</td><td>Race Status (half-byte; 1 = On, 0 = Off)</td><td>R*r\n -> S0R0\nS1R0\n...</td></tr>
+ <tr><td>Increase Min Lap Time</td><td>1</td><td>M</td><td>M</td><td>Minimal Lap Time (1 byte, in seconds)</td><td>R0M\n -> S0M0A\n</td></tr>
+ <tr><td>Decrease Min Lap Time</td><td>1</td><td>m</td><td>M</td><td>Minimal Lap Time (1 byte, in seconds)</td><td>R1m\n -> S1M0A\n</td></tr>
+ <tr><td>Set Min Lap Time</td><td>1</td><td>L</td><td>M</td><td>Request: Minimal Lap Time (1 byte, in seconds); Response: Current Minimal Lap Time (1 byte, in seconds)</td><td>R0L05\n -> S0M05\n</td></tr>
+ <tr><td>Next RF Band</td><td>1</td><td>B</td><td>B + Q</td><td>Current Band (half-byte; 0 - 5) + Current Frequency in MHz (2 bytes)</td><td>R0B\n -> S0B5\nS0Q1636\n</td></tr>
+ <tr><td>Previous RF Band</td><td>1</td><td>b</td><td>B + Q</td><td>Current Band (half-byte; 0 - 5) + Current Frequency in MHz (2 bytes)</td><td>R0b\n -> S0B4\nS0Q1636\n</td></tr>
+ <tr><td>Set Band</td><td>1</td><td>N</td><td>B + Q</td><td>Request: Band to set (half-byte; 0 - 7); Response: Current Band (half-byte; 0 - 7) + Current Frequency in MHz (2 bytes)</td><td>R0N5\n -> S0B5\nS0Q1636\n</td></tr>
+ <tr><td>Next Channel</td><td>1</td><td>C</td><td>C + Q</td><td>Current Channel (half-byte; 0 - 7) + Current Frequency in MHz (2 bytes)</td><td>R0C\n -> S0C5\nS0Q1636\n</td></tr>
+ <tr><td>Previous Channel</td><td>1</td><td>c</td><td>C + Q</td><td>Current Channel (half-byte; 0 - 7) + Current Frequency in MHz (2 bytes)</td><td>R0c\n -> S0C4\nS0Q1636\n</td></tr>
+ <tr><td>Set Channel</td><td>1</td><td>H</td><td>C + Q</td><td>Request: Channel to set (half-byte; 0 - 7); Response: Current Channel (half-byte; 0 - 7) + Current Frequency in MHz (2 bytes)</td><td>R0H4\n -> S0C4\nS0Q1636\n</td></tr>
+ <tr><td>Set Frequency</td><td>1</td><td>Q</td><td>Q</td><td>Request: Frequency in MHz to be set (2 bytes); Response: Current Frequency in MHz (2 bytes)</td><td>R0Q1636\n -> S0Q1636\n</td></tr>
+ <tr><td>Increase Threshold</td><td>1</td><td>T</td><td>T</td><td>Current Threshold (2 bytes)</td><td>R0T\n -> S0T010A\n</td></tr>
+ <tr><td>Decrease Threshold</td><td>1</td><td>t</td><td>T</td><td>Current Threshold (2 bytes)</td><td>R0t\n -> S0T0109\n</td></tr>
+ <tr><td>Set/Clear Threshold</td><td>1</td><td>S</td><td>T</td><td>Current Threshold (2 bytes)</td><td>R0S\n -> S0T0000\n</td></tr>
+ <tr><td>Set Threshold Value</td><td>1</td><td>S</td><td>Т</td><td>Request: Threshold value to be set (2 bytes); Response: Current Threshold (2 bytes)</td><td>R0S012A\n -> S0T012A\n</td></tr>
+ <tr><td>Enable/Disable Sounds</td><td>1</td><td>D</td><td>D</td><td>Sound State (half-byte; 1 = On, 0 = Off)</td><td>R1D\n -> S1D0\n</td></tr>
+ <tr><td>Start Calibration</td><td>1</td><td>I</td><td>&nbsp;</td><td>No Response</td><td>R*I\n -></td></tr>
+ <tr><td>End Calibration</td><td>1</td><td>i</td><td>I</td><td>Calibration Time (4 bytes)</td><td>R*i\n -> S1I00002710\nS0I00002715\n...</td></tr>
+ <tr><td>RSSI Monitor On</td><td>1</td><td>V</td><td>V</td><td>RSSI Monitor State (half-byte; 1 = On, 0 = Off)</td><td>R0V\n -> S0V1\n</td></tr>
+ <tr><td>RSSI Monitor Off</td><td>1</td><td>v</td><td>V</td><td>RSSI Monitor State (half-byte; 1 = On, 0 = Off)</td><td>R0v\n -> S0V0\n</td></tr>
+ <tr><td>Skip/Enable First Lap</td><td>1</td><td>F</td><td>F</td><td>First Lap State (half-byte; 1 = Skip, 0 = Count)</td><td>R*F\n -> S0F1\nS1F0\n...</td></tr>
+ <tr><td>---</td><td>1</td><td>---</td><td>S</td><td>Current RSSI Value; sent each 100ms when RSSI Monitor is On (2 bytes)</td><td>-> S0S0111\n</td></tr>
+ <tr><td>---</td><td>1</td><td>---</td><td>L</td><td>Lap Time; last Lap Time is automatically sent in race mode when drone passes the gate; All Lap Times sent as a response to Bulk Device State (see below); Format: (1 byte: lap number + 4 bytes: lap time)</td><td>-> S1L010000025C\n</td></tr>
+ <tr><td>---</td><td>1</td><td>---</td><td>P</td><td>Was device configured after power-up initialization? Used to determine if application should apply saved preferences (if device is not yet configured) or not (if some value has already  been set, e.g. frequency) Format: (half-byte; 0 - false; 1 - true)</td><td>-> S1P0\n</td></tr>
+ <tr><td>Get API Version</td><td>1</td><td>#</td><td>#</td><td>API version (2 bytes)</td><td>R0#\n -> S0#0001\n</td></tr>
+ <tr><td>Bulk Device State</td><td>1</td><td>A</td><td>CRMTSLDBVFPQ# + X</td><td>All states corresponding to specified letters (see above) plus 'X' meaning the end of state transmission for each device</td><td>R0A\n -> S0C2\nS0R1\nS0M10\n...S0X1\n</td></tr>
+</tbody></table>
