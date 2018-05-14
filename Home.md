@@ -29,7 +29,7 @@ Note: for broadcast requests the order of responses from different devices is no
 Response structure: `"S" + <device_ID> + <response_type> + <data> + "\n"`
 Each response type has its own predefined length depending on size of data to be transmitted.
 
-## Correspondence of Requests to Responses ([same in MS Excel format](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/ChorusAPI.xlsx)):
+## Correspondence of Requests to Responses ([most recent version is here (in MS Excel format)](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/ChorusAPI.xlsx)):
 
 <table class="tableizer-table">
 <thead><tr class="tableizer-firstrow"><th>Description</th><th>From API version</th><th>Request</th><th>Response</th><th>Description</th><th>Example (request -> response)</th></tr></thead><tbody>
