@@ -54,12 +54,12 @@ Here "cc" would mean something like "what time measured by this arduino should b
     6. You're done. Alternatively you may perform all adjustments (steps 4 - 5) in the race control software.
 
 5. Set threshold for each pilot. You may use one of the following:
-    1. "Set Threshold Value" command - to set already known threshold value (e.g. if you stored one from previous setting attempt).
-    2. Set threshold values to zero using "Set Threshold Value" command: `"R*S0000"`; then use "Set/Clear Threshold" command to start the threshold setting algorithm in Chorus, which will eventually reply with threshold values for the specified node(s). Here you should carefully monitor if threshold values are returned for all pilots that take part in the procedure, otherwise some pilot(s) might be not tracked at all during the heat.
+    * "Set Threshold Value" command - to set already known threshold value (e.g. if you stored one from previous setting attempt).
+    * Set threshold values to zero using "Set Threshold Value" command: `"R*S0000"`; then use "Set/Clear Threshold" command to start the threshold setting algorithm in Chorus, which will eventually reply with threshold values for the specified node(s). Here you should carefully monitor if threshold values are returned for all pilots that take part in the procedure, otherwise some pilot(s) might be not tracked at all during the heat.
 
 6. Start race using one of 2 possible commands. Choose whatever is convenient to you:
-    a) Start race with relative lap times: `"R*R"`, - once the race is started, lap times will be calculated based on a previous lap end: e.g. lap #1: 0:30.500, lap #2: 0:28.240, ...
-    b) Start race with absolute lap times: `"R*P"`, - once the race is started, lap times will represent a time passed since the race start: e.g. lap #1: 0:30.500, lap #2: 0:58.740 (time of lap 1 + time of lap 2), ...
+    * Start race with relative lap times: `"R*R"`, - once the race is started, lap times will be calculated based on a previous lap end: e.g. lap #1: 0:30.500, lap #2: 0:28.240, ...
+    * Start race with absolute lap times: `"R*P"`, - once the race is started, lap times will represent a time passed since the race start: e.g. lap #1: 0:30.500, lap #2: 0:58.740 (time of lap 1 + time of lap 2), ...
 
 7. Stop the race when it's over using "End Race" command: `"R*r"`. (REQUIRED!).
 
