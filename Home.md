@@ -37,7 +37,7 @@ The most recent version of the API is [in the docs folder](https://github.com/vo
 
 NOTE: In commands I use below I omit the trailing "/n" character for simplicity, but this character is mandatory in each command!
 
-1. Run "Enumerate Devices" command ("N0") to enumerate modules (REQUIRED!). Read the response to find out the number of modules in the device. Modules numbering will start from zero. (Hint: you may send N1 to start numbering from 1 if it's more convenient to you)
+1. Run "Enumerate Devices" command ("N0") to enumerate modules (REQUIRED!). Read the response to find out the number of modules in the device. Modules numbering will start from zero. (Hint: you may send N1 to start numbering from 1 if it's more convenient to you).
 
 2. Set the "Minimal Lap Time", which must be less than the fastest possible lap time during the upcoming race. This will make sure that Chorus won't report false laps if accidentally catches VTX RSSI peak from a nearby drone before the latter crosses the finish line. Also you should plan the track to avoid situations when drones fly in close proximity to the Chorus before the end of a lap.
 
@@ -51,9 +51,8 @@ The calibration process is as follows:
     3. Send "End Calibration" command to all nodes: "R*i". Chorus will respond with measured times from each node:  S1I00002710, S0I00002715 ... Let's note a time from any node as "tn"
     4. Perform the following calculation for each node: cc = tc/(tc - tn), if tc - tn = 0, then set cc = 0; 
 Here "cc" would mean something like "what time measured by this arduino should be increased/decreased by 1ms". E.g. cc=1000 means that each second measured by arduino gives an error of -1 millisecond, so this millisecond should be added by arduino to compensate the error.
-    5. Send calculated cc values to each corresponding node (note it must be a signed 32bit value)
-    6. You're done
-    Alternatively you may perform all adjustments (steps 4 - 5) in the race control software.
+    5. Send calculated cc values to each corresponding node (note it must be a signed 32bit value).
+    6. You're done. Alternatively you may perform all adjustments (steps 4 - 5) in the race control software.
 
 5. Set threshold for each pilot. You may use one of the following:
     1. "Set Threshold Value" command - to set already known threshold value (e.g. if you stored one from previous setting attempt).
