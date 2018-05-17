@@ -53,8 +53,7 @@ The calibration process is as follows:
 Here "cc" would mean something like "what time measured by this arduino should be increased/decreased by 1ms". E.g. cc=1000 means that each second measured by arduino gives an error of -1 millisecond, so this millisecond should be added by arduino to compensate the error.
     5. Send calculated cc values to each corresponding node (note it must be a signed 32bit value)
     6. You're done
-
-Alternatively you may perform all adjustments (steps 4 - 5) in the race control software.
+    Alternatively you may perform all adjustments (steps 4 - 5) in the race control software.
 
 5. Set threshold for each pilot. You may use one of the following:
     1. "Set Threshold Value" command - to set already known threshold value (e.g. if you stored one from previous setting attempt).
