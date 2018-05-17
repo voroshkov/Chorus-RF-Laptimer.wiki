@@ -31,3 +31,22 @@ Each response type has its own predefined length depending on size of data to be
 
 ## Correspondence of Requests to Responses (API)
 The most recent version of the API is [in the docs folder](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/ChorusAPI.xlsx) (MS Excel format).
+
+## High-level communication process
+### Setup
+1. Run "N0" command to enumerate modules (REQUIRED!). Read response to learn the number of modules in the device. Modules numbering will start from zero. (Note: you may send N1 to start numbering from 1)
+
+2. Set the "Minimal Lap Time" duration which must be less than the fastest possible lap time during the upcoming race. This will make sure that Chorus won't report false laps if accidentally catches VTX RSSI peak from a nearby drone. Also you should plan the track to avoid situations when drones fly in close proximity to the Chorus before the end of a lap.
+
+3. Set Frequency into each node using either "Set Frequency" command or "Set Channel" + "Set Band" (2 commands).
+Note: it's the responsibility of the race control software to remember which node is monitoring which frequency to further match Chorus responses to pilots in each heat.
+
+4. Calibrate Arduino Timers (optional step, but increases accuracy of measured lap times during the race across nodes).
+The calibration process is as follows:
+    1. Send "Start Calibration" command to all nodes: "R*I"
+    2. Wait for some time (about 10 seconds). Let's note this time **in milliseconds** as "tc".
+    3. Send "End Calibration" command to all nodes "R*i". Chorus will respond with measured times from each node:  S1I00002710, S0I00002715 ... Let's note a time from some node as "tn"
+    4. Perform the following calculation for each node: cc = tc/(tc - tn), if tc - tn = 0, then set cc = 0; 
+Here cc would mean something like "what time measured by this arduino should be increased/decreased by 1ms". E.g. cc=1000 means that each second measured by arduino gives an error of -1 millisecond, so this millisecond should be added by arduino to compensate the error.
+    5. Send calculated cc values to each corresponding node (note it must be a signed 32bit value)
+    6. You're done
