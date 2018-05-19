@@ -21,14 +21,19 @@ There are 2 types of requests:
 2. Command/Request: (4+ characters) `"R" + <node_ID> + <command> + "\n"`. Example: `"R1T\n"`
 
 Any request may be addressed to any particular node by specifying its `<node_ID>`, or "broadcasted" (i.e. addressed to all nodes) by setting `"*"` as a `<node_ID>`. Example: `"R*A\n"`
+
 Note: for broadcast requests the order of responses from different nodes is not defined. Example: `"S1R1\nS0R1\nS2R1\n"`
 
 ## Responses
 Response structure: `"S" + <node_ID> + <response_type> + <data> + "\n"`
 Each response type has its own predefined length depending on size of data to be transmitted.
 
+All broadcast requests pass through all nodes and return to sender unchanged.
+All addressed requests return to sender unchanged if target node is not found.
+All addressed requests DON'T return to sender and are normally followed by a response (see API). 
+
 ## Correspondence of Requests to Responses (API)
-The most recent version of the API is [in the docs folder](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/ChorusAPI.xlsx) (MS Excel format).
+The most recent version of the API can be found in the [docs folder](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/ChorusAPI.xlsx) (MS Excel format).
 
 ## High-level communication process
 
