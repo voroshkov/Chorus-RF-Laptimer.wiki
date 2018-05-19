@@ -1,32 +1,30 @@
 Welcome to the Chorus-RF-Laptimer wiki!
 
 # Device communication protocol
-Each Solo device Receives and Transmits data. Here's how the communication flow is organized from a Solo device standpoint.
+Each Chorus node Receives and Transmits data. Here's how the communication flow is organized from a node standpoint.
 
 ## Basic concepts:
 
-1. Each Solo device connected into a Chorus has its ID (order number), which is assigned dynamically upon initialization of the Chorus device from a communicating application. Normally enumeration starts with 0.
-2. Each data chunk is a plain string terminated with "\n" character (ASCII=10) and having a predefined structure.
+1. Each node connected into a Chorus has its ID (order number), which is assigned dynamically upon initialization of the Chorus device from a communicating application. Normally enumeration starts with 0 (using `"N0\n"` command).
+2. Each data chunk is a plain string terminated with "\n" character (ASCII=0xA) and having a predefined structure.
 3. There are 3 types of data chunks:
     *  Requests
     *  Responses
     *  Pass-through data
 4. Almost each Request produces a Response
-5. Pass-through data is either a request to a different Solo device, or response which needs to pass through current device to reach the Bluetooth dongle and be transmitted to App.
+5. Pass-through data is either a request to a different node, or a response which needs to pass through current node to reach the Bluetooth dongle and be transmitted to the application.
 
 ## Requests
-There are 3 types of requests:
+There are 2 types of requests:
 
-1. Device enumeration: (3 characters) `"N" + <first_ID> + "\n"`. Example: `"N0\n"`
-2. Command/Request: (4 characters) `"R" + <device_ID> + <command> + "\n"`. Example: `"R1T\n"`
-3. Calibration: (11 characters) `"C" + <device_ID> + <time_long_HEX_value> + "\n"`. Example: `"C00000010A\n"`
+1. Nodes enumeration: (3 characters) `"N" + <first_ID> + "\n"`. Example: `"N0\n"`
+2. Command/Request: (4+ characters) `"R" + <node_ID> + <command> + "\n"`. Example: `"R1T\n"`
 
-In any "R" request: `<device_ID>` may be set to `"*"`, which means the request is addressed to all devices (broadcast), and each should provide a response. Example: `"R*A\n"`
-
-Note: for broadcast requests the order of responses from different devices is not defined. Example: `"S1R1\nS0R1\nS2R1\n"`
+Any request may be addressed to any particular node by specifying its `<node_ID>`, or "broadcasted" (i.e. addressed to all nodes) by setting `"*"` as a `<node_ID>`. Example: `"R*A\n"`
+Note: for broadcast requests the order of responses from different nodes is not defined. Example: `"S1R1\nS0R1\nS2R1\n"`
 
 ## Responses
-Response structure: `"S" + <device_ID> + <response_type> + <data> + "\n"`
+Response structure: `"S" + <node_ID> + <response_type> + <data> + "\n"`
 Each response type has its own predefined length depending on size of data to be transmitted.
 
 ## Correspondence of Requests to Responses (API)
@@ -36,7 +34,7 @@ The most recent version of the API is [in the docs folder](https://github.com/vo
 
 NOTE: In commands I use below I omit the trailing `"/n"` character for simplicity, but this character is mandatory in each command!
 
-1. Run "Enumerate Devices" command (`"N0"`) to enumerate modules (REQUIRED!). Read the response to find out the number of modules in the device. Modules numbering will start from zero. (Hint: you may send `"N1"` to start numbering from 1 if it's more convenient to you).
+1. Run "Enumerate Nodes" command (`"N0"`) to enumerate modules (REQUIRED!). Read the response to find out the number of nodes in the device. Modules numbering will start from zero. (Hint: you may send `"N1"` to start numbering from 1 if it's more convenient to you).
 
 2. Set the "Minimal Lap Time", which must be less than the fastest possible lap time during the upcoming race. This will make sure that Chorus won't report false laps if accidentally catches VTX RSSI peak from a nearby drone before the latter crosses the finish line. Also you should plan the track to avoid situations when drones fly in close proximity to the Chorus before the end of a lap.
 
