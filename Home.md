@@ -28,8 +28,12 @@ Note: for broadcast requests the order of responses from different nodes is not 
 Response structure: `"S" + <node_ID> + <response_type> + <data> + "\n"`
 Each response type has its own predefined length depending on size of data to be transmitted.
 
+**Note:**
+
 All broadcast requests pass through all nodes and return to sender unchanged.
+
 All addressed requests return to sender unchanged if target node is not found.
+
 All addressed requests DON'T return to sender and are normally followed by a response (see API). 
 
 ## Correspondence of Requests to Responses (API)
