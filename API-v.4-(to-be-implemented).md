@@ -60,6 +60,8 @@ Here `cc` would mean something like "what time measured by this arduino should b
     * "Set Threshold Value" command (`"R1T00BE"`)- to set already known threshold value (e.g. if you stored known good value from previous threshold setup attempt).
     * "Setup Threshold" command (`"R*H1"`) to start the threshold setting algorithm in all or specific node. This will eventually reply with threshold value(s) for the specified node(s). Also the algorithm will report stages of the process: `"S0H2"`... `"S0H0"`, where the stage meanings are: `stage 0` - threshold setup is over/not started; `stage 1` - threshold setup is started; `stage 2` - threshold setup is halfway (measured RSSI value passed the lower bound and algorithm is now "finding" a maximum value). If using this approach, you should carefully monitor whether the threshold values are returned for all pilots which take part in the procedure, otherwise some pilot(s) might be not correctly tracked during the heat.
 
+NOTE: Setup Threshold algorithm won't run in Race Mode. Starting the Race Mode immediately stops the Setup Threshold algorithm without setting new threshold value.
+
 6. Start race in one of 2 possible modes. Choose whatever is convenient to you:
     * Start race with relative lap times: `"R*R1"`, - once the race is started, lap times will be calculated based on previous lap end: e.g. lap #1: 0:30.500, lap #2: 0:28.240, ...
     * Start race with absolute lap times: `"R*R2"`, - once the race is started, lap times will represent time passed since the race start: e.g. lap #1: 0:30.500, lap #2: 0:58.740 (time of lap 1 + time of lap 2), ...
