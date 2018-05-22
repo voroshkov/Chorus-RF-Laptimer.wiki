@@ -54,7 +54,7 @@ Note: it's the responsibility of the race control software to remember which nod
     5. Perform the following calculation for each node: `cc = tc/(tc - ts)`, `if tc - ts = 0, then set cc = 0x7FFFFFFF`. 
 Here `cc` would mean something like "what time measured by this arduino should be increased/decreased by 1 ms". E.g. `cc = 1000` means that each second measured by arduino gives an error of -1 millisecond, so this millisecond should be added to each measured second to compensate the error.
     6. Send calculated `cc` values to each corresponding node using "Set Time Adjustment Value" command (note it must be a signed 32 bit value, e.g. `"R0JFFFFFA24"` is negative value `-1500`).
-    7. You're done. Alternatively you may perform all adjustments (steps 4 - 5) in the race control software upon receiving measured lap times from Chorus: `realLapTime = reportedLapTime + reportedLapTime/cc`.
+    7. You're done. Alternatively you may perform all adjustments (steps 4 - 5) in the race control software upon receiving measured lap times from Chorus: `realLapTime = reportedLapTime + reportedLapTime / cc`.
 
 5. Set threshold for each pilot. You may use one of the following:
     * "Set Threshold Value" command (`"R1T00BE"`)- to set already known threshold value (e.g. if you stored known good value from previous threshold setup attempt).
