@@ -42,7 +42,7 @@ NOTE: In commands used below I omit the trailing `"/n"` character for simplicity
 
 2. Set the "Minimal Lap Time" for all nodes, which must be less than the fastest possible lap time during the upcoming race (e.g.`"R*M0F"`). This will make sure that Chorus won't report false laps if accidentally catches VTX RSSI peak from a nearby drone before the latter crosses the finish line. Also you should plan the track to avoid situations when drones fly in close proximity to the Chorus before the end of a lap.
 
-3. Set Frequency into each node using either "Set Frequency" (e.g. `"R01636"`) command or "Set Channel" + "Set Band" (2 commands) (e.g. `"R0C4"` + `"R0B0"`).
+3. Set Frequency into each node using either "Set Frequency" (e.g. `"R0F1636"`) command or "Set Channel" + "Set Band" (2 commands) (e.g. `"R0C4"` + `"R0B0"`).
 Note: it's the responsibility of the race control software to remember which node is monitoring which frequency to further match Chorus responses to pilots in each heat.
 
 4. Calibrate Arduino Timers (optional step, but increases accuracy of measured lap times during the race across nodes). The reason for that is: although all Arduinos are supposed to run at 16 MHz, the oscillation generator in them is not very precise and different devices may give a difference of several milliseconds for a measured period of tens of seconds. In order to compensate that difference I suggest the following algorithm:
@@ -50,14 +50,14 @@ Note: it's the responsibility of the race control software to remember which nod
     2. Wait for some time (I use about 10 seconds). Let's name this time **in milliseconds** as "tc" (in my case tc = 10000).
     3. Send another "Get Time" command to all nodes: `"R*t"`. Chorus will again respond with measured times from each node. Let's name this time from any particular node as "t1".
     4. Calculate a time span for each node: ts = t1 - t0.
-    5. Perform the following calculation for each node: `cc = tc/(tc - ts)`, `if tc - ts = 0, then set cc = 0x7FFFFFFF` 
+    5. Perform the following calculation for each node: `cc = tc/(tc - ts)`, `if tc - ts = 0, then set cc = 0x7FFFFFFF`. 
 Here "cc" would mean something like "what time measured by this arduino should be increased/decreased by 1 ms". E.g. cc = 1000 means that each second measured by arduino gives an error of -1 millisecond, so this millisecond should be added to each measured second to compensate the error.
-    6. Send calculated cc values to each corresponding node using "Set Time Adjustment Value" command (note it must be a signed 32 bit value, e.g. R0JFFFFFA24 is negative value -1500).
-    7. You're done. Alternatively you may perform all adjustments (steps 4 - 5) in the race control software upon receiving measured lap times from Chorus: realLapTime = reportedLapTime + reportedLapTime/cc.
+    6. Send calculated cc values to each corresponding node using "Set Time Adjustment Value" command (note it must be a signed 32 bit value, e.g. `"R0JFFFFFA24"` is negative value -1500).
+    7. You're done. Alternatively you may perform all adjustments (steps 4 - 5) in the race control software upon receiving measured lap times from Chorus: `realLapTime = reportedLapTime + reportedLapTime/cc`.
 
 5. Set threshold for each pilot. You may use one of the following:
     * "Set Threshold Value" command (`"R1T00BE"`)- to set already known threshold value (e.g. if you stored known good value from previous threshold setup attempt).
-    * "Setup Threshold" command (`"R*H1"`) to start the threshold setting algorithm in all or specific node. This will eventually reply with threshold value(s) for the specified node(s). Also the algorithm will report stages of the process: `"S0H2"`... `"S0H0"`, where the stage meanings are: `stage 0` - threshold setup is over/not started; `stage 1` - threshold setup is started; `stage 2` - threshold setup is halfway (measured RSSI value passed the lower bound and is now "finding" a maximum value). If using this approach, you should carefully monitor whether the threshold values are returned for all pilots which take part in the procedure, otherwise some pilot(s) might be not tracked at all during the heat.
+    * "Setup Threshold" command (`"R*H1"`) to start the threshold setting algorithm in all or specific node. This will eventually reply with threshold value(s) for the specified node(s). Also the algorithm will report stages of the process: `"S0H2"`... `"S0H0"`, where the stage meanings are: `stage 0` - threshold setup is over/not started; `stage 1` - threshold setup is started; `stage 2` - threshold setup is halfway (measured RSSI value passed the lower bound and algorithm is now "finding" a maximum value). If using this approach, you should carefully monitor whether the threshold values are returned for all pilots which take part in the procedure, otherwise some pilot(s) might be not correctly tracked during the heat.
 
 6. Start race in one of 2 possible modes. Choose whatever is convenient to you:
     * Start race with relative lap times: `"R*R1"`, - once the race is started, lap times will be calculated based on a previous lap end: e.g. lap #1: 0:30.500, lap #2: 0:28.240, ...
