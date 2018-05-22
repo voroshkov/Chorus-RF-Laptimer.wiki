@@ -47,13 +47,13 @@ NOTE: In commands used below I omit the trailing `"/n"` character for simplicity
 Note: it's the responsibility of the race control software to remember which node is monitoring which frequency to further match Chorus responses to pilots in each heat.
 
 4. Justify Arduino Timers (optional step, but increases accuracy of measured lap times during the race across nodes). The reason for that is: although all Arduinos are supposed to run at 16 MHz, the oscillation generator in them is not very precise and different devices may give a difference of several milliseconds for a measured period of tens of seconds. In order to compensate that difference I suggest the following algorithm:
-    1. Send "Get Time" command to all nodes: `"R*t"`. Chorus will respond with each node's internal time (milliseconds from start):  `S1t000CA710`, `S0t000CA715` .... Remember these values. Let's name a time from any particular node as t0.
-    2. Wait for some time (I use about 10 seconds). Let's name this time **in milliseconds** as "tc" (in my case tc = 10000).
-    3. Send another "Get Time" command to all nodes: `"R*t"`. Chorus will again respond with measured times from each node. Let's name this time from any particular node as "t1".
-    4. Calculate a time span for each node: ts = t1 - t0.
+    1. Send "Get Time" command to all nodes: `"R*t"`. Chorus will respond with each node's internal time (milliseconds from start):  `S1t000CA710`, `S0t000CA715` .... Remember these values. Let's name a time from any particular node as `t0`.
+    2. Wait for some time (I use about 10 seconds). Let's name this time **in milliseconds** as `tc` (in my case `tc = 10000`).
+    3. Send another "Get Time" command to all nodes: `"R*t"`. Chorus will again respond with measured times from each node. Let's name this time from any particular node as `t1`.
+    4. Calculate a time span for each node: `ts = t1 - t0`.
     5. Perform the following calculation for each node: `cc = tc/(tc - ts)`, `if tc - ts = 0, then set cc = 0x7FFFFFFF`. 
-Here "cc" would mean something like "what time measured by this arduino should be increased/decreased by 1 ms". E.g. cc = 1000 means that each second measured by arduino gives an error of -1 millisecond, so this millisecond should be added to each measured second to compensate the error.
-    6. Send calculated cc values to each corresponding node using "Set Time Adjustment Value" command (note it must be a signed 32 bit value, e.g. `"R0JFFFFFA24"` is negative value -1500).
+Here `cc` would mean something like "what time measured by this arduino should be increased/decreased by 1 ms". E.g. `cc = 1000` means that each second measured by arduino gives an error of -1 millisecond, so this millisecond should be added to each measured second to compensate the error.
+    6. Send calculated `cc` values to each corresponding node using "Set Time Adjustment Value" command (note it must be a signed 32 bit value, e.g. `"R0JFFFFFA24"` is negative value `-1500`).
     7. You're done. Alternatively you may perform all adjustments (steps 4 - 5) in the race control software upon receiving measured lap times from Chorus: `realLapTime = reportedLapTime + reportedLapTime/cc`.
 
 5. Set threshold for each pilot. You may use one of the following:
