@@ -64,6 +64,6 @@ Here `cc` would mean something like "what time measured by this arduino should b
     * Start race with relative lap times: `"R*R1"`, - once the race is started, lap times will be calculated based on a previous lap end: e.g. lap #1: 0:30.500, lap #2: 0:28.240, ...
     * Start race with absolute lap times: `"R*R2"`, - once the race is started, lap times will represent a time passed since the race start: e.g. lap #1: 0:30.500, lap #2: 0:58.740 (time of lap 1 + time of lap 2), ...
 
-7. Stop the race when it's over using "End Race" command: `"R*R0"`. (REQUIRED!).
+7. Stop the race when it's over using "End Race" command: `"R*R0"`. (**This is required!**).
 
 8. Repeat from step 5 or 6 for each subsequent heat.
