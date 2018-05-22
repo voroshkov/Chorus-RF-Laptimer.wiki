@@ -10,7 +10,7 @@ Each Chorus node Receives and Transmits data. Here's how the communication flow 
     *  Responses
     *  Pass-through data
 4. Each Request produces a Response. In certain cases Chorus nodes generate responses themselves (e.g. Laps data in race mode; RSSI values in monitoring mode, etc.)
-5. Pass-through data is either a request to a different node, or a response which needs to pass through current node to reach the transmitting device (Bluetooth/WiFi dongle) and be sent to the race control application.
+5. Pass-through data is either a request to one of the next nodes in a chain (either addressed or broadcast), or a response from any previous node which needs to pass through the current node to reach a transmitting device (Bluetooth/WiFi dongle) and be sent to a race control application.
 
 ## Requests
 There are 2 types of requests:
