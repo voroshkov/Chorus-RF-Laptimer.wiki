@@ -3,7 +3,7 @@ Each Chorus node Receives and Transmits data. Here's how the communication flow 
 
 ## Basic concepts:
 
-1. Each node comprising the Chorus has its ID (order number), which is assigned dynamically upon initialization of the Chorus device from a communicating application. Normally enumeration starts with 0 (using `"N0\n"` command).
+1. Each node comprising the Chorus has its ID (order number), which is assigned dynamically upon initialization of the Chorus device from a race control application. Normally enumeration starts with 0 (using `"N0\n"` command).
 2. Each data chunk is a plain string terminated with "\n" character (ASCII=0xA) and having a predefined structure.
 3. There are 3 types of data chunks:
     *  Requests
