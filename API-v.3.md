@@ -1,5 +1,3 @@
-Welcome to the Chorus-RF-Laptimer wiki!
-
 # Device communication protocol
 Each Chorus node Receives and Transmits data. Here's how the communication flow is organized from a node standpoint.
 
