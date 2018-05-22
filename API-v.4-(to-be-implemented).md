@@ -1,5 +1,5 @@
 # Device communication protocol
-Each Chorus node Receives and Transmits data. Here's how the communication flow is organized from a node standpoint.
+Each Chorus node Receives and Transmits data. Here's how the communication flow is organized.
 
 ## Basic concepts:
 
