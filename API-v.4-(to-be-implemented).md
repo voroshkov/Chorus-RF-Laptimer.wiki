@@ -16,7 +16,8 @@ Each Chorus node Receives and Transmits data. Here's how the communication flow 
 There are 2 types of requests:
 
 1. Nodes enumeration: (3 characters) `"N" + <first_ID> + "\n"`. Example: `"N0\n"`
-2. Command/Request: (4+ characters) `"R" + <node_ID> + <command> + [<value>]"\n"`. Example: `"R1T\n"`; `"R0JFFFFEEC0\n"`
+2. Command / Get value: (4 characters) `"R" + <node_ID> + <item/command> + "\n"`. Example: `"R1r\n"`; `"R0J\n"` 
+3. Set value: (5+ characters) `"R" + <node_ID> + <item> + [<value>]"\n"`. Example: `"R1B0\n"`; `"R0JFFFFEEC0\n"`
 
 Any request may be addressed to a particular node by specifying its `<node_ID>`, or "broadcasted" (i.e. addressed to all nodes) by setting `"*"` as a `<node_ID>`. Example: `"R*A\n"`
 
