@@ -35,7 +35,7 @@ Each response type has its own predefined length depending on size of data to be
 ## Correspondence of Requests to Responses (API)
 The most recent version of the API can be found in the [docs folder](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/api-v4/docs/ChorusAPI.xlsx) (MS Excel format).
 
-## Typical high-level communication process
+## Typical high-level communication process for the race control application
 
 NOTE: In commands used below I omit the trailing `"/n"` character for simplicity, but this character is mandatory in each command!
 
