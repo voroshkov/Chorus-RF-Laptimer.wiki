@@ -41,7 +41,7 @@ NOTE: In commands used below I omit the trailing `"/n"` character for simplicity
 
 1. Run "**Enumerate Nodes**" command (`"N0"`) to enumerate modules (REQUIRED!). Read the response to find out the number of nodes in the device. Modules numbering will start from zero. (Hint: you may send `"N1"` to start numbering from 1 if it's more convenient to you).
 
-2. **Set the "Minimal Lap Time"** for all nodes, which must be less than the fastest possible lap time during the upcoming race (e.g.`"R*M0F"`). This will make sure that Chorus won't report false laps if accidentally catches VTX RSSI peak from a nearby drone before the latter crosses the finish line. Also you should plan the track to avoid situations when drones fly in close proximity to the Chorus before the end of a lap.
+2. **Set Minimal Lap Time** for all nodes, which must be less than the fastest possible lap time during the upcoming race (e.g.`"R*M0F"`). This will make sure that Chorus won't report false laps if accidentally catches VTX RSSI peak from a nearby drone before the latter crosses the finish line. Also you should plan the track to avoid situations when drones fly in close proximity to the Chorus before the end of a lap.
 
 3. **Set Frequency into each node** using either "Set Frequency" (e.g. `"R0F1636"`) command or "Set Channel" + "Set Band" (2 commands) (e.g. `"R0C4"` + `"R0B0"`).
 Note: it's the responsibility of the race control software to remember which node is monitoring which frequency to further match Chorus responses to pilots in each heat.
