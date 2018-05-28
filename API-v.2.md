@@ -17,6 +17,7 @@ There are 2 types of requests:
 
 1. Nodes enumeration: (3 characters) `"N" + <first_ID> + "\n"`. Example: `"N0\n"`
 2. Command/Request: (4+ characters) `"R" + <node_ID> + <command> + "\n"`. Example: `"R1T\n"`
+3. Calibration request: `"C" + <node_id> + <calibration_value> + "\n"`
 
 Any request may be addressed to any particular node by specifying its `<node_ID>`, or "broadcasted" (i.e. addressed to all nodes) by setting `"*"` as a `<node_ID>`. Example: `"R*A\n"`
 
