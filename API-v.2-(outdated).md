@@ -33,7 +33,7 @@ Each response type has its own predefined length depending on size of data to be
 - All addressed requests DON'T return to sender and are normally followed by a response (see API). 
 
 ## Correspondence of Requests to Responses (API)
-The most recent version of the API can be found in the [docs folder](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/ChorusAPI.xlsx) (MS Excel format).
+The most recent version of API v2 is available among 0.7.5 release binaries: [download](https://github.com/voroshkov/Chorus-RF-Laptimer/releases/download/0.7.5/ChorusAPI_v2.xlsx) (MS Excel format).
 
 ## High-level communication process
 
