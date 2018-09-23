@@ -68,3 +68,7 @@ Here `cc` would mean something like "what time measured by this arduino should b
 7. **Stop the race** when it's over using "End Race" command: `"R*R0"`. (**This is required!**).
 
 8. Repeat from step 5 or 6 for each subsequent heat.
+
+## Extras
+
+1. **Battery voltage calculation** if implemented, should be done on the race control software side, because Chorus just reports the absolute value it reads from Arduino ADC pin. Conversion formula: **voltageReading * 55 / 1024**
