@@ -22,5 +22,5 @@ Therefore you may use different UART converters to adapt Chorus signals to other
 - USB Wired limited distance: (got reports of reliable connectivity with 20 meters cable length): UART -> Ethernet UTP cat5 cable -> UART-USB converter (CP2101 or FT232RL). Connect to virtual CP2101 COM port.
 - USB Wired reliable: UART-RS422 converter -> Ethernet UTP cat5 cable -> RS422-UART converter -> UART-USB converter (CP2101 or FT232RL). Connect to virtual CP2101 COM port.
 
-Note: the only publicly available and fully compatible PC software for interacting with Chorus at the moment is "LiveTime Scoring Engine". So far it only supports connection via virtual COM port. Of course you may use any other terminal software using COM port (e.g. "CoolTerm") or TCP/UDP (e.g."IO Ninja") connection to interact with Chorus, but it's more for testing purposes.
+**Note**: the only publicly available and fully compatible PC software for interacting with Chorus at the moment is "LiveTime Scoring Engine". So far it only supports connection via virtual COM port. Of course you may use any other terminal software using COM port (e.g. "CoolTerm") or TCP/UDP (e.g."IO Ninja") connection to interact with Chorus, but it's more for testing purposes.
 
