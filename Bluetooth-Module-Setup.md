@@ -10,10 +10,10 @@ If you don't see the `OK` response after sending, then try setting different bau
 
 Typical session:
 
-AT -> OK
-AT+NAMECHORUS -> OKname
-AT+PIN1234 -> OKpin
-AT+BAUD8 -> OK115200
+1. AT -> OK
+2. AT+NAMECHORUS -> OKname
+3. AT+PIN1234 -> OKpin
+4. AT+BAUD8 -> OK115200
 
 Available commands:
 
