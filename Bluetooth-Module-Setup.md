@@ -1,14 +1,15 @@
-# HC-06
+# HC-06 Module
 
 Connect HC-06 module to PC via USB-UART converter (e.g.FT232RL)
-Use Arduino IDE built-in Serial Monitor.
-Perform selections/actions in order shown in the picture:
+Use Arduino IDE built-in Serial Monitor and perform selections/actions in order shown in the following pictures:
+
+![Arduino IDE Menu - Serial Monitor](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/img/ArduinoIDE_Menu_SerialMonitor.png)
 
 ![Arduino Serial Monitor for BT Setup](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/img/HC06SetupArduinoSerial.png)
 
 If you don't see the `OK` response after sending `AT`, then:
 
-1. try setting different baud rates one by one (sometimes modules come pre-configured to a baud rate other than 9600 (from 1200 to 115200)).
+1. try setting different baud rates one by one from 1200 to 115200 (sometimes modules are configured to a baud rate other than 9600).
 2. try changing "No line ending" to "Both NL & CR" and walk through available baud rates (as described in #1 above)
 
 Typical session for earlier firmware versions:
@@ -17,6 +18,13 @@ Typical session for earlier firmware versions:
 2. AT+NAMECHORUS -> OKname
 3. AT+PIN1234 -> OKpin
 4. AT+BAUD8 -> OK115200
+
+Typical session for firmware 3.0 (and later?)
+
+1. AT -> OK
+2. AT+NAME: CHORUS -> OK
+3. AT+PSWD: "1234" -> OK
+4. AT+UART: 115200,0,0 -> OK
 
 ## Available commands
 
