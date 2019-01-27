@@ -6,7 +6,10 @@ Perform selections/actions in order shown in the picture:
 
 ![Arduino Serial Monitor for BT Setup](https://github.com/voroshkov/Chorus-RF-Laptimer/blob/master/docs/img/HC06SetupArduinoSerial.png)
 
-If you don't see the `OK` response after sending, then try setting different baud rates one by one (sometimes modules come pre-configured to a baud rate other than 9600).
+If you don't see the `OK` response after sending `AT`, then:
+
+1. try setting different baud rates one by one (sometimes modules come pre-configured to a baud rate other than 9600 (from 1200 to 115200)).
+2. try changing "No line ending" to "Both NL & CR" and walk through available baud rates (as described in #1 above)
 
 Typical session:
 
