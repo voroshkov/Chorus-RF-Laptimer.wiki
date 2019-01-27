@@ -26,7 +26,7 @@ Typical session for earlier firmware versions:
 * **AT+VERSION** - get firmware version
 * **AT+NAMECHORUS** - Change name to "CHORUS". No space between name and command.
 * **AT+BAUD8** - change baud rate, 8 is the code for 115200 baud, no space between command and code.
-* **AT+PIN1234** - change pin to 1234 is the pin, again, no space.
+* **AT+PIN1234** - change pin to 1234, again, no space.
 
 ### For firmware version 3.0 (and later?)
 
