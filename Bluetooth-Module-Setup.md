@@ -34,4 +34,8 @@ Typical session for earlier firmware versions:
 * **AT+VERSION** - get firmware version
 * **AT+NAME: CHORUS** - Change name to "CHORUS".
 * **AT+UART: 115200,0,0** - change baud rate to 115200 (don't know what are the zeros after it :)).
-* **AT+PSWD:"1234"** - change pin to 1234.
+* **AT+PSWD: "1234"** - change password (pin) to 1234. Quotes required!
+* **AT+NAME** - show name
+* **AT+PSWD** - show password (pin)
+* **AT+NAME** - show name
+* **AT+UART** - show UART settings
